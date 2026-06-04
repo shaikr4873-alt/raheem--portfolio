@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shaik Raheem — CSE Graduate & Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #10101a;
+  --bg3: #16162a;
+  --accent: #7c5cfc;
+  --accent2: #c084fc;
+  --accent3: #38bdf8;
+  --text: #e8e6f0;
+  --muted: #7a7890;
+  --border: rgba(124,92,252,0.18);
+  --border2: rgba(255,255,255,0.06);
+  --green: #4ade80;
+  --card: rgba(22,22,42,0.85);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Mono',monospace;
+  font-size:14px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ─── Noise overlay ─── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:.4;
+}
+
+/* ─── Nav ─── */
+nav{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.2rem 5vw;
+  background:rgba(10,10,15,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border2);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.1rem;
+  color:var(--text);
+  text-decoration:none;
+  letter-spacing:-0.02em;
+}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--accent2);}
+
+/* ─── Hero ─── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:8rem 5vw 4rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(124,92,252,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,92,252,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  z-index:0;
+}
+.hero-glow{
+  position:absolute;
+  top:-200px; right:-100px;
+  width:700px; height:700px;
+  background:radial-gradient(ellipse,rgba(124,92,252,.12) 0%,transparent 70%);
+  z-index:0;
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;
+  bottom:-200px; left:-100px;
+  width:500px; height:500px;
+  background:radial-gradient(ellipse,rgba(56,189,248,.07) 0%,transparent 70%);
+  z-index:0;
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:900px;}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  background:rgba(124,92,252,.12);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:.3rem 1rem;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent2);
+  margin-bottom:2rem;
+  animation:fadeUp .6s ease both;
+}
+.dot-green{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 6px var(--green);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(3rem,8vw,6.5rem);
+  line-height:.95;
+  letter-spacing:-0.03em;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-name .highlight{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-role{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  font-weight:500;
+  color:var(--muted);
+  margin-top:1rem;
+  animation:fadeUp .7s .2s ease both;
+  letter-spacing:.02em;
+}
+.hero-role .type-cursor{
+  color:var(--accent);
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-summary{
+  max-width:580px;
+  color:var(--muted);
+  margin-top:1.5rem;
+  font-size:13px;
+  line-height:1.8;
+  animation:fadeUp .7s .3s ease both;
+}
+.hero-cta{
+  display:flex;
+  gap:1rem;
+  margin-top:2.5rem;
+  flex-wrap:wrap;
+  animation:fadeUp .7s .4s ease both;
+}
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.75rem 1.75rem;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  letter-spacing:.06em;
+  text-decoration:none;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary:hover{
+  background:var(--accent2);
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(124,92,252,.35);
+}
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.75rem 1.75rem;
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  letter-spacing:.06em;
+  text-decoration:none;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.btn-outline:hover{
+  border-color:var(--accent);
+  color:var(--accent2);
+  transform:translateY(-2px);
+}
+.hero-stats{
+  display:flex;
+  gap:3rem;
+  margin-top:4rem;
+  padding-top:2rem;
+  border-top:1px solid var(--border2);
+  animation:fadeUp .7s .5s ease both;
+}
+.stat-n{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:2rem;
+  color:var(--accent2);
+  line-height:1;
+}
+.stat-l{font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:.3rem;}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ─── Section base ─── */
+section{
+  padding:5rem 5vw;
+  position:relative;
+  z-index:1;
+}
+.section-label{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:1rem;
+}
+.section-label::before{
+  content:'';
+  display:block;
+  width:20px;height:1px;
+  background:var(--accent);
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  letter-spacing:-.02em;
+  margin-bottom:3rem;
+}
+
+/* ─── Skills ─── */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;
+}
+.skill-card{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  padding:1.25rem 1.5rem;
+  transition:border-color .2s,transform .2s;
+  position:relative;
+  overflow:hidden;
+}
+.skill-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s;
+}
+.skill-card:hover{
+  border-color:var(--border);
+  transform:translateY(-3px);
+}
+.skill-card:hover::before{transform:scaleX(1);}
+.skill-cat{
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:.75rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{
+  background:rgba(124,92,252,.1);
+  border:1px solid rgba(124,92,252,.2);
+  color:var(--accent2);
+  padding:.2rem .65rem;
+  border-radius:999px;
+  font-size:11px;
+}
+
+/* ─── Certs ─── */
+.certs-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;}
+.cert-chip{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  background:rgba(56,189,248,.08);
+  border:1px solid rgba(56,189,248,.18);
+  border-radius:8px;
+  padding:.6rem 1.1rem;
+  font-size:12px;
+  color:var(--accent3);
+}
+.cert-icon{font-size:16px;}
+
+/* ─── Projects ─── */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:1.5rem;
+}
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:2rem;
+  transition:border-color .25s,transform .25s;
+  position:relative;
+  overflow:hidden;
+}
+.project-card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(124,92,252,.06) 0%,transparent 60%);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .3s;
+}
+.project-card:hover{
+  border-color:var(--border);
+  transform:translateY(-4px);
+}
+.project-card:hover::after{opacity:1;}
+.project-num{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:3.5rem;
+  color:rgba(124,92,252,.1);
+  line-height:1;
+  margin-bottom:.5rem;
+  position:absolute;
+  top:1.5rem;right:1.5rem;
+}
+.project-tag-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;}
+.project-tag{
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  background:rgba(124,92,252,.12);
+  color:var(--accent2);
+  padding:.2rem .6rem;
+  border-radius:4px;
+}
+.project-title{
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:1.05rem;
+  line-height:1.3;
+  margin-bottom:1rem;
+  padding-right:3rem;
+}
+.project-bullets{list-style:none;padding:0;}
+.project-bullets li{
+  font-size:12px;
+  color:var(--muted);
+  padding:.4rem 0;
+  padding-left:1.2rem;
+  position:relative;
+  border-bottom:1px solid var(--border2);
+  line-height:1.6;
+}
+.project-bullets li:last-child{border-bottom:none;}
+.project-bullets li::before{
+  content:'▸';
+  position:absolute;
+  left:0;
+  color:var(--accent);
+  font-size:10px;
+  top:.55rem;
+}
+
+/* ─── Education ─── */
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:0;top:.4rem;bottom:.4rem;
+  width:1px;
+  background:linear-gradient(to bottom,var(--accent),transparent);
+}
+.tl-item{
+  position:relative;
+  padding:1.5rem 0 1.5rem 1.5rem;
+}
+.tl-item::before{
+  content:'';
+  position:absolute;
+  left:-2rem;
+  top:1.9rem;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px rgba(124,92,252,.25);
+}
+.tl-year{
+  font-size:11px;
+  color:var(--accent);
+  letter-spacing:.1em;
+  margin-bottom:.3rem;
+}
+.tl-degree{
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:1rem;
+  margin-bottom:.2rem;
+}
+.tl-school{font-size:12px;color:var(--muted);}
+.tl-score{
+  display:inline-block;
+  margin-top:.5rem;
+  background:rgba(74,222,128,.1);
+  border:1px solid rgba(74,222,128,.2);
+  color:var(--green);
+  font-size:11px;
+  padding:.2rem .65rem;
+  border-radius:4px;
+}
+
+/* ─── Contact ─── */
+.contact-box{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  padding:3rem;
+  max-width:640px;
+  position:relative;
+  overflow:hidden;
+}
+.contact-box::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(124,92,252,.06),transparent);
+  pointer-events:none;
+}
+.contact-list{list-style:none;margin-top:2rem;}
+.contact-list li{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:.9rem 0;
+  border-bottom:1px solid var(--border2);
+  font-size:13px;
+}
+.contact-list li:last-child{border-bottom:none;}
+.contact-icon{
+  width:36px;height:36px;
+  border-radius:8px;
+  background:rgba(124,92,252,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.contact-val{color:var(--muted);}
+.contact-val a{color:var(--accent3);text-decoration:none;}
+.contact-val a:hover{color:var(--accent2);}
+
+/* ─── Footer ─── */
+footer{
+  text-align:center;
+  padding:2rem 5vw;
+  border-top:1px solid var(--border2);
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.06em;
+  z-index:1;position:relative;
+}
+footer span{color:var(--accent2);}
+
+/* ─── Scroll reveal ─── */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ─── Responsive ─── */
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .hero-stats{gap:1.5rem;}
+  .contact-box{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">SR<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── Hero ─── -->
+<section class="hero" id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot-green"></span>
+      Open to work · 2026 CSE Graduate
+    </div>
+    <h1 class="hero-name">
+      Shaik<br><span class="highlight">Raheem</span>
+    </h1>
+    <p class="hero-role">
+      <span id="typed"></span><span class="type-cursor">_</span>
+    </p>
+    <p class="hero-summary">
+      Recent Computer Science graduate from Sri Chaitanya Institute of Technology, Khammam.
+      Passionate about Python, data management, and building solutions that tackle real-world problems like misinformation and deepfakes using emerging tech like blockchain.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="mailto:shaikr4873@gmail.com" class="btn-outline">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-n">7.9</div>
+        <div class="stat-l">CGPA · B.Tech CSE</div>
+      </div>
+      <div>
+        <div class="stat-n">2</div>
+        <div class="stat-l">Research Projects</div>
+      </div>
+      <div>
+        <div class="stat-n">3</div>
+        <div class="stat-l">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Skills ─── -->
+<section id="skills">
+  <p class="section-label reveal">Technical skills</p>
+  <h2 class="section-title reveal">What I work with</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-cat">Programming</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Web</div>
+      <div class="skill-tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Database</div>
+      <div class="skill-tags">
+        <span class="tag">SQL</span>
+        <span class="tag">DBMS</span>
+        <span class="tag">Data Management</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Core CS</div>
+      <div class="skill-tags">
+        <span class="tag">Data Structures</span>
+        <span class="tag">OS</span>
+        <span class="tag">Algorithms</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Soft skills</div>
+      <div class="skill-tags">
+        <span class="tag">Communication</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Time Management</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Domain knowledge</div>
+      <div class="skill-tags">
+        <span class="tag">Blockchain / DLT</span>
+        <span class="tag">Misinformation</span>
+        <span class="tag">Social Networks</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="certs-row reveal">
+    <div class="cert-chip"><span class="cert-icon">🏅</span>AI Skills — EY & Microsoft</div>
+    <div class="cert-chip"><span class="cert-icon">🏅</span>Digital Literacy — IBM SkillsBuild</div>
+    <div class="cert-chip"><span class="cert-icon">🏅</span>SQL for Data Management — Coursera</div>
+  </div>
+</section>
+
+<!-- ─── Projects ─── -->
+<section id="projects">
+  <p class="section-label reveal">Work</p>
+  <h2 class="section-title reveal">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <span class="project-num">01</span>
+      <div class="project-tag-row">
+        <span class="project-tag">Blockchain</span>
+        <span class="project-tag">DLT</span>
+        <span class="project-tag">Research</span>
+      </div>
+      <h3 class="project-title">Fake News, Disinformation & Deepfakes — Leveraging Distributed Ledger Technologies</h3>
+      <ul class="project-bullets">
+        <li>Researched the systemic threat of deepfakes and misinformation to democratic societies, digital economies, and national security.</li>
+        <li>Explored blockchain-based distributed ledger technologies as a mechanism for verifying content authenticity and tracing the origin of digital media.</li>
+      </ul>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-num">02</span>
+      <div class="project-tag-row">
+        <span class="project-tag">Social Networks</span>
+        <span class="project-tag">Graph Theory</span>
+        <span class="project-tag">Research</span>
+      </div>
+      <h3 class="project-title">Minimization of Misinformation Influence in Online Social Networks</h3>
+      <ul class="project-bullets">
+        <li>Analyzed the rapid spread of misinformation across social media platforms and its impact on public information consumption.</li>
+        <li>Studied algorithmic approaches to minimize misinformation influence by identifying and targeting key spreader nodes in social graphs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Education ─── -->
+<section id="education">
+  <p class="section-label reveal">Background</p>
+  <h2 class="section-title reveal">Education</h2>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-year">2022 – 2026</div>
+      <div class="tl-degree">B.Tech — Computer Science & Engineering</div>
+      <div class="tl-school">Sri Chaitanya Institute of Technology and Research · Khammam</div>
+      <span class="tl-score">CGPA 7.9</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020 – 2022</div>
+      <div class="tl-degree">Intermediate MPC</div>
+      <div class="tl-school">Sri Chaitanya Junior College · Khammam</div>
+      <span class="tl-score">63.8%</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019 – 2020</div>
+      <div class="tl-degree">SSC</div>
+      <div class="tl-school">ZPHS Raghunadhapalem</div>
+      <span class="tl-score">GPA 9.7</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Contact ─── -->
+<section id="contact">
+  <p class="section-label reveal">Say hello</p>
+  <h2 class="section-title reveal">Get in touch</h2>
+  <div class="contact-box reveal">
+    <p style="color:var(--muted);font-size:13px;max-width:420px;">
+      I'm actively looking for entry-level roles in software development, data analytics, and web development. Feel free to reach out!
+    </p>
+    <ul class="contact-list">
+      <li>
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:.15rem;letter-spacing:.08em;text-transform:uppercase;">Email</div>
+          <div class="contact-val"><a href="mailto:shaikr4873@gmail.com">shaikr4873@gmail.com</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">📞</div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:.15rem;letter-spacing:.08em;text-transform:uppercase;">Phone</div>
+          <div class="contact-val">9676947031</div>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">🔗</div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:.15rem;letter-spacing:.08em;text-transform:uppercase;">LinkedIn</div>
+          <div class="contact-val"><a href="https://linkedin.com/in/raheem-shaik-37a28b3b1" target="_blank" rel="noopener">linkedin.com/in/raheem-shaik-37a28b3b1</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">📍</div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:.15rem;letter-spacing:.08em;text-transform:uppercase;">Location</div>
+          <div class="contact-val">Khammam, Telangana, India</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <span>Shaik Raheem</span> · 2026</p>
+</footer>
+
+<script>
+// ─── Typing effect ───
+const roles = [
+  'Python Developer',
+  'Web Developer',
+  'Data Analyst',
+  'Problem Solver',
+  'CSE Graduate'
+];
+let ri = 0, ci = 0, deleting = false;
+const el = document.getElementById('typed');
+function type() {
+  const r = roles[ri];
+  if (!deleting) {
+    el.textContent = r.slice(0, ++ci);
+    if (ci === r.length) { deleting = true; setTimeout(type, 1600); return; }
+  } else {
+    el.textContent = r.slice(0, --ci);
+    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+  }
+  setTimeout(type, deleting ? 50 : 90);
+}
+type();
+
+// ─── Scroll reveal ───
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
